@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IXL | Math, Language Arts, Science, Social Studies, and Spanish</title>
+  <!-- Pure Offline Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2358a700'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial Black, sans-serif' font-weight='900' font-size='28'%3EIXL%3C/text%3E%3C/svg%3E">
+  <style>
+    /* =========================================================================
+       100% OFFLINE PURE CSS — OBSIDIAN DARK MODE & IXL GREEN DESIGN SYSTEM
+       ========================================================================= */
+    :root {
+      --bg-950: #000000;
+      --bg-900: #050505;
+      --bg-850: #0a0a0a;
+      --bg-800: #0f0f0f;
+      --bg-700: #171717;
+      --border: #1c1c1c;
+      --border-strong: #262626;
+      --ixl: #58a700;
+      --ixl-bright: #6ac400;
+      --ixl-dark: #468500;
+      --ixl-glow: rgba(88, 167, 0, 0.35);
+      --text-main: #f5f5f5;
+      --text-muted: #a3a3a3;
+      --text-dim: #737373;
+      --danger: #ef4444;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-950);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+
+    body {
+      background-color: var(--bg-950);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--ixl);
+      color: #ffffff;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #000000; }
+    ::-webkit-scrollbar-thumb { background: #1f1f1f; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ixl); }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(34, 34, 34, 0.8);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ixl-badge {
+      background: var(--ixl);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: 'Arial Black', Impact, sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      box-shadow: 0 4px 20px var(--ixl-glow);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .brand:hover .ixl-badge {
+      background: var(--ixl-bright);
+    }
+
+    .brand-math {
+      font-size: 22px;
+      font-weight: 300;
+      color: #e5e5e5;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-divider {
+      display: none;
+      width: 1px;
+      height: 16px;
+      background: #262626;
+      margin: 0 4px;
+    }
+
+    .brand-sub {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    @media (min-width: 640px) {
+      .brand-divider, .brand-sub { display: inline-block; }
+      .header { padding: 12px 32px; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: none;
+      width: 260px;
+    }
+
+    @media (min-width: 768px) {
+      .search-wrap { display: block; }
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-850);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 14px 9px 36px;
+      font-size: 12px;
+      color: #e5e5e5;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder { color: #525252; }
+    .search-input:focus {
+      border-color: var(--ixl);
+      box-shadow: 0 0 0 2px rgba(88, 167, 0, 0.15);
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-850);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #d4d4d4;
+      transition: all 0.2s ease;
+    }
+
+    .admin-btn:hover {
+      background: var(--bg-700);
+      color: #ffffff;
+      border-color: rgba(88, 167, 0, 0.65);
+    }
+
+    /* Main Container */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    @media (min-width: 1024px) {
+      .main { padding: 32px 32px 56px; }
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f0f0f 0%, #050505 55%, #000000 100%);
+      border: 1px solid var(--border-strong);
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 40px; }
+    }
+
+    .hero-glow {
+      position: absolute;
+      right: -40px;
+      top: -60px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88, 167, 0, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: rgba(88, 167, 0, 0.15);
+      border: 1px solid rgba(88, 167, 0, 0.35);
+      color: var(--ixl-bright);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ixl-bright);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 38px; }
+    }
+
+    .hero h1 span {
+      color: var(--ixl-bright);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ixl);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px var(--ixl-glow);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--ixl-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-800);
+      border: 1px solid var(--border-strong);
+      color: #e5e5e5;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-700);
+      border-color: var(--ixl);
+      color: #fff;
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(185, 28, 28, 0.5);
+      color: #fca5a5;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-danger:hover {
+      background: rgba(185, 28, 28, 0.55);
+      color: #fff;
+    }
+
+    /* Mobile Search */
+    .mobile-search {
+      display: block;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-search { display: none; }
+    }
+
+    /* Section Header */
+    .catalog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .catalog-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-800);
+      border: 1px solid var(--border-strong);
+      color: var(--ixl-bright);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* 3-Column Game Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Sleek Card matching screenshots */
+    .game-card {
+      background: linear-gradient(180deg, #0e0e0e 0%, #080808 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--ixl);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px -10px rgba(88, 167, 0, 0.3);
+    }
+
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(88, 167, 0, 0.34) 0%, rgba(46, 86, 0, 0.16) 42%, #060904 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      border-bottom: 1px solid #161616;
+    }
+
+    .card-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(88, 167, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(88, 167, 0, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .badge-tl {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(88, 167, 0, 0.35);
+      color: var(--ixl-bright);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .badge-tr {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #a3e635;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .play-circle {
+      position: relative;
+      z-index: 1;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--ixl-bright);
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ixl-bright);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .game-card:hover .play-circle {
+      transform: scale(1.08);
+      background: rgba(88, 167, 0, 0.25);
+      box-shadow: 0 0 24px rgba(106, 196, 0, 0.45);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      flex: 1;
+    }
+
+    .launch-btn {
+      width: 100%;
+      background: var(--bg-800);
+      border: 1px solid #222222;
+      color: #f5f5f5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .launch-btn:hover,
+    .game-card:hover .launch-btn {
+      background: var(--ixl);
+      border-color: var(--ixl-bright);
+      color: #ffffff;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      color: var(--text-dim);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-900);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: auto;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 980px;
+      max-height: 94vh;
+      background: var(--bg-900);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-box.small {
+      max-width: 420px;
+    }
+
+    .modal-box.medium {
+      max-width: 680px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-850);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-score {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ixl-bright);
+      background: rgba(88, 167, 0, 0.14);
+      border: 1px solid rgba(88, 167, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .game-stage {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      max-height: 70vh;
+      background: #020302;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .modal-foot {
+      padding: 10px 18px;
+      background: var(--bg-850);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive App Overlays (Bit Life, ChatGPT, Skribble Toolbar, Custom HTML) */
+    .stage-panel {
+      position: absolute;
+      inset: 0;
+      background: #050505;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .panel-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .panel-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--bg-800);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin: 2px 0 6px;
+    }
+
+    .stat-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: var(--ixl-bright);
+      transition: width 0.2s ease;
+    }
+
+    .log-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 140px;
+    }
+
+    .log-item {
+      background: var(--bg-850);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #e5e5e5;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--ixl);
+      color: #fff;
+    }
+
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--bg-800);
+      border: 1px solid var(--border-strong);
+      color: #e5e5e5;
+    }
+
+    .skribble-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(10, 10, 10, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      z-index: 5;
+    }
+
+    .color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #262626;
+      cursor: pointer;
+    }
+
+    .color-swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.12);
+    }
+
+    /* Form Controls */
+    .form-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: var(--bg-850);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #fff;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--ixl);
+    }
+
+    .admin-list {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-850);
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #1a1a1a;
+      font-size: 13px;
+    }
+
+    .admin-row:last-child { border-bottom: none; }
+
+    /* Toast Notification */
+    #notificationToast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--bg-850);
+      border: 1px solid var(--ixl);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 18px rgba(88, 167, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transform: translateY(96px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    #notificationToast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <div class="ixl-badge">IXL</div>
+        <span class="brand-math">math</span>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">Skill Practice &bull; Arcade</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search skills &amp; retro games..." oninput="filterGames(this.value)" />
+        </div>
+
+        <button class="admin-btn" onclick="openAdminModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6ac400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            <span>UNBLOCKED RETRO ENGINE &bull; 60 FPS</span>
+          </div>
+          <h1>Master Classic <span>OG Arcade</span> Hits</h1>
+          <p>
+            Ultra-sleek pure dark mode retro gaming hub disguised under the clean <strong style="color:#fff">IXL math</strong> interface. Zero lag, 100% offline engine, instant keyboard &amp; touch controls, and full custom game uploads.
+          </p>
+        </div>
+        <div>
+          <button class="btn-primary" onclick="scrollToCatalog()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span>Browse Games</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <span class="search-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input type="text" id="mobileSearchInput" class="search-input" placeholder="Search skills &amp; retro games..." oninput="filterGames(this.value)" />
+    </div>
+
+    <!-- Game Catalog -->
+    <section id="catalogSection">
+      <div class="catalog-head">
+        <h2 class="catalog-title">
+          <span>Arcade Catalog</span>
+          <span class="count-pill" id="gameCount">18</span>
+        </h2>
+      </div>
+
+      <div id="gameGrid" class="game-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        No games matched your search. Try a different keyword.
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    &copy; 2026 IXL math &bull; 100% Offline Retro Arcade Engine &bull; Zero External Dependencies
+  </footer>
+
+  <!-- Game Player Modal -->
+  <div id="gameModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">
+          <span id="modalGameTitle">Game</span>
+          <span id="modalGameScore" class="modal-score">SCORE: 0</span>
+        </div>
+        <div class="modal-controls">
+          <button class="btn-secondary" onclick="restartCurrentGame()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Restart</span>
+          </button>
+          <button class="btn-secondary" onclick="closeGameModal()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-stage" id="gameStage">
+        <canvas id="gameCanvas" width="960" height="500"></canvas>
+
+        <!-- Skribble Controls Bar -->
+        <div id="skribbleToolbar" class="skribble-bar hidden">
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px;">
+            <span style="color:#a3a3a3;">Draw:</span>
+            <strong id="skribblePrompt" style="color:#6ac400; font-family:var(--font-mono);">APPLE</strong>
+            <button class="btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="nextSkribblePrompt()">New Word</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="color-swatch active" style="background:#6ac400" onclick="setSkribbleColor('#6ac400', this)"></button>
+            <button class="color-swatch" style="background:#ffffff" onclick="setSkribbleColor('#ffffff', this)"></button>
+            <button class="color-swatch" style="background:#ef4444" onclick="setSkribbleColor('#ef4444', this)"></button>
+            <button class="color-swatch" style="background:#38bdf8" onclick="setSkribbleColor('#38bdf8', this)"></button>
+            <button class="color-swatch" style="background:#facc15" onclick="setSkribbleColor('#facc15', this)"></button>
+            <input type="range" id="skribbleSize" min="2" max="24" value="5" style="width:70px;" />
+            <button class="btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="clearSkribbleCanvas()">Clear</button>
+          </div>
+        </div>
+
+        <!-- Bit Life Panel -->
+        <div id="bitLifePanel" class="stage-panel hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; color:#6ac400; font-family:var(--font-mono); font-weight:700;">BIT LIFE &bull; OFFLINE SIMULATOR</div>
+              <div id="blAgeText" style="font-size:20px; font-weight:800; color:#fff;">Age: 0</div>
+            </div>
+            <button class="btn-secondary" onclick="resetBitLife()">New Life</button>
+          </div>
+          <div class="panel-stats">
+            <div class="stat-card">
+              <div class="stat-label">Happiness</div>
+              <div class="stat-val" id="blHappyVal">90%</div>
+              <div class="stat-bar"><div class="stat-bar-fill" id="blHappyBar" style="width:90%"></div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Health</div>
+              <div class="stat-val" id="blHealthVal">100%</div>
+              <div class="stat-bar"><div class="stat-bar-fill" id="blHealthBar" style="width:100%"></div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Smarts</div>
+              <div class="stat-val" id="blSmartsVal">65%</div>
+              <div class="stat-bar"><div class="stat-bar-fill" id="blSmartsBar" style="width:65%"></div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Money</div>
+              <div class="stat-val" id="blMoneyVal">$0</div>
+              <div class="stat-bar"><div class="stat-bar-fill" id="blMoneyBar" style="width:5%; background:#facc15;"></div></div>
+            </div>
+          </div>
+          <div id="blLog" class="log-list"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-primary" style="padding:9px 18px; font-size:13px;" onclick="bitLifeAgeUp()">+ Age Up</button>
+            <button class="btn-secondary" onclick="bitLifeAction('study')">Study (+Smarts)</button>
+            <button class="btn-secondary" onclick="bitLifeAction('workout')">Workout (+Health)</button>
+            <button class="btn-secondary" onclick="bitLifeAction('work')">Work Shift (+$)</button>
+            <button class="btn-secondary" onclick="bitLifeAction('hobby')">Arcade Hobby (+Happy)</button>
+          </div>
+        </div>
+
+        <!-- ChatGPT Offline Panel -->
+        <div id="chatPanel" class="stage-panel hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1f1f1f; padding-bottom:10px;">
+            <div>
+              <div style="font-size:12px; color:#6ac400; font-family:var(--font-mono); font-weight:700;">CHATGPT &bull; OFFLINE ASSISTANT</div>
+              <div style="font-size:11px; color:#737373;">Instant math solver, study helper, and arcade tips (100% offline).</div>
+            </div>
+            <button class="btn-secondary" onclick="resetOfflineChat()">Clear Chat</button>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form onsubmit="sendOfflineChat(event)" style="display:flex; gap:8px;">
+            <input type="text" id="chatInput" placeholder="Try: 12 * 14, pythagorean, space waves tips, joke..." style="flex:1; background:#0f0f0f; border:1px solid #262626; border-radius:10px; padding:10px 12px; font-size:13px; color:#fff; outline:none;" />
+            <button type="submit" class="btn-primary" style="padding:9px 18px; font-size:13px;">Send</button>
+          </form>
+        </div>
+
+        <!-- Custom HTML Sandbox Iframe -->
+        <iframe id="customGameFrame" class="hidden" sandbox="allow-scripts allow-pointer-lock allow-forms" style="width:100%; height:100%; border:none; background:#000;"></iframe>
+      </div>
+
+      <div class="modal-foot">
+        <span id="modalGameControls">Controls: Arrow Keys / WASD / Mouse</span>
+        <span style="font-family:var(--font-mono); color:#6ac400;">100% OFFLINE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-backdrop hidden">
+    <div class="modal-box small">
+      <div class="modal-head">
+        <div class="modal-title">Admin Portal Login</div>
+        <button class="btn-secondary" style="padding:5px 9px;" onclick="closeAdminLogin()">&#10005;</button>
+      </div>
+      <form class="form-body" onsubmit="submitAdminLogin(event)">
+        <div class="field">
+          <label for="adminPinInput">Enter Admin PIN (Default: 1234)</label>
+          <input type="password" id="adminPinInput" placeholder="••••" autocomplete="off" />
+        </div>
+        <div id="adminPinError" class="hidden" style="color:#f87171; font-size:12px;">Incorrect PIN. Try 1234.</div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn-secondary" onclick="closeAdminLogin()">Cancel</button>
+          <button type="submit" class="btn-primary" style="padding:9px 18px; font-size:13px;">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Game Editor Modal -->
+  <div id="gameEditorModal" class="modal-backdrop hidden">
+    <div class="modal-box medium">
+      <div class="modal-head">
+        <div class="modal-title">Admin Game Manager</div>
+        <button class="btn-secondary" style="padding:5px 9px;" onclick="closeGameEditor()">&#10005;</button>
+      </div>
+      <div class="form-body">
+        <form onsubmit="saveCustomGame(event)" style="display:flex; flex-direction:column; gap:12px; padding-bottom:14px; border-bottom:1px solid #1f1f1f;">
+          <input type="hidden" id="editGameId" />
+          <div style="font-size:12px; font-weight:700; color:#6ac400; text-transform:uppercase; font-family:var(--font-mono);" id="editorFormTitle">Add New Game</div>
+          <div class="field">
+            <label for="newGameTitle">Game Title</label>
+            <input type="text" id="newGameTitle" required placeholder="e.g. Retro Pong" />
+          </div>
+          <div class="field">
+            <label for="newGameDesc">Description</label>
+            <input type="text" id="newGameDesc" placeholder="Custom uploaded retro game." />
+          </div>
+          <div class="field">
+            <label for="newGameHtml">Raw HTML / JS Code (Optional — leave blank for built-in Canvas arcade engine)</label>
+            <textarea id="newGameHtml" rows="4" placeholder="<!DOCTYPE html>..."></textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn-secondary" onclick="resetEditorForm()">Clear</button>
+            <button type="submit" class="btn-primary" style="padding:9px 18px; font-size:13px;">Save Game</button>
+          </div>
+        </form>
+
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:12px; font-weight:700; color:#d4d4d4;">Installed Games (<span id="adminGameCount">18</span>)</span>
+          <button class="btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="restoreDefaultGames()">Restore 18 Defaults</button>
+        </div>
+        <div id="adminGameList" class="admin-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="notificationToast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ac400" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       DATA & PERSISTENCE
+       ========================================================================= */
+    const STORAGE_KEY = 'ixl_math_offline_arcade_v1';
+    const ADMIN_PIN = '1234';
+
+    const DEFAULT_GAMES = [
+      { id: 'strawberry',     title: 'Strawberry',     description: 'Custom uploaded retro game.', engine: 'strawberry',     controls: 'Arrow Keys / WASD / Mouse to catch strawberries and dodge hazards' },
+      { id: 'xylora-2',       title: 'Xylora 2.0',     description: 'Custom uploaded retro game.', engine: 'xylora2',        controls: 'Space / Up / Click to jump high-speed neon barriers' },
+      { id: 'xylora',         title: 'Xylora',         description: 'Custom uploaded retro game.', engine: 'xylora',         controls: 'Space / Up / Click to jump neon Xylora barriers' },
+      { id: 'bull-2',         title: 'Bull 2.0',       description: 'Custom uploaded retro game.', engine: 'bull2',          controls: 'Arrow Keys / WASD to dodge charging bulls & grab coins' },
+      { id: 'bull',           title: 'Bull',           description: 'Custom uploaded retro game.', engine: 'bull',           controls: 'Arrow Keys / WASD to dodge charging bulls & survive' },
+      { id: 'rook-2',         title: 'Rook 2.0',       description: 'Custom uploaded retro game.', engine: 'rook2',          controls: 'Arrow Keys / WASD to dash like a chess rook & clear stars' },
+      { id: 'rook',           title: 'Rook',           description: 'Custom uploaded retro game.', engine: 'rook',           controls: 'Arrow Keys / WASD to dash orthogonally & dodge hazards' },
+      { id: 'space-waves',    title: 'Space Waves',    description: 'Custom uploaded retro game.', engine: 'spacewaves',     controls: 'Hold Space / Click to fly UP, release to dive DOWN through neon walls' },
+      { id: 'ragdoll-archer', title: 'Ragdoll Archer', description: 'Custom uploaded retro game.', engine: 'ragdoll',        controls: 'Drag with Mouse/Touch to aim & pull bow, release to fire arrows' },
+      { id: 'skribble',       title: 'Skribble',       description: 'Custom uploaded retro game.', engine: 'skribble',       controls: 'Click & drag to draw on canvas; pick colors, brush size, or new word' },
+      { id: 'krunker',        title: 'Krunker',        description: 'Custom uploaded retro game.', engine: 'krunker',        controls: 'WASD / Arrows to strafe, Mouse to aim & Click to shoot targets' },
+      { id: 'shell-shocker',  title: 'Shell Shocker',  description: 'Custom uploaded retro game.', engine: 'shellshocker',   controls: 'WASD / Arrows to move, Mouse aim & Click to crack enemy eggs' },
+      { id: 'swingo',         title: 'Swingo',         description: 'Custom uploaded retro game.', engine: 'swingo',         controls: 'Hold Space / Click to grapple & swing, release to launch forward' },
+      { id: 'polytrack',      title: 'PolyTrack',      description: 'Custom uploaded retro game.', engine: 'polytrack',      controls: 'Up/W to accelerate, Left/Right or A/D to steer & set best lap' },
+      { id: 'chatgpt',        title: 'ChatGPT',        description: 'Custom uploaded retro game.', engine: 'chatgpt',        controls: 'Type a math expression, study question, or arcade tip and press Send' },
+      { id: 'gladi-hoppers',  title: 'Gladi Hoppers',  description: 'Custom uploaded retro game.', engine: 'gladihoppers',   controls: 'A/D or Arrows to hop, Space / Click to lunge & strike enemy gladiator' },
+      { id: 'bit-life',       title: 'Bit Life',       description: 'Custom uploaded retro game.', engine: 'bitlife',        controls: 'Click Age Up and choose activities to grow your stats & money' },
+      { id: 'basket-random',  title: 'Basket Random',  description: 'Custom uploaded retro game.', engine: 'basketrandom',   controls: 'Press Space / Up / Click to hop & shoot against the AI' }
+    ];
+
+    function loadGames() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_GAMES.map(g => ({ ...g }));
+    }
+
+    function saveGames() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(games)); } catch (_) {}
+    }
+
+    let games = loadGames();
+    let searchTerm = '';
+    let currentGame = null;
+    let toastTimer = null;
+
+    /* =========================================================================
+       UI RENDERING
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('notificationToast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function scrollToCatalog() {
+      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterGames(value) {
+      searchTerm = value.trim().toLowerCase();
+      document.getElementById('searchInput').value = value;
+      document.getElementById('mobileSearchInput').value = value;
+      renderGames();
+    }
+
+    function renderGames() {
+      const grid = document.getElementById('gameGrid');
+      const empty = document.getElementById('emptyState');
+      const filtered = games.filter(g =>
+        g.title.toLowerCase().includes(searchTerm) ||
+        (g.description || '').toLowerCase().includes(searchTerm)
+      );
+
+      document.getElementById('gameCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(g => `
+        <article class="game-card">
+          <div class="card-thumb" onclick="launchGame('${escapeHtml(g.id)}')">
+            <span class="badge-tl">ARCADE</span>
+            <span class="badge-tr">ARCADE</span>
+            <div class="play-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${escapeHtml(g.title)}</h3>
+            <p class="card-desc">${escapeHtml(g.description || 'Custom uploaded retro game.')}</p>
+            <button class="launch-btn" onclick="launchGame('${escapeHtml(g.id)}')">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>Launch Game</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* =========================================================================
+       ADMIN MODALS
+       ========================================================================= */
+    function openAdminModal() {
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminPinError').classList.add('hidden');
+      document.getElementById('adminLoginModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPinInput').focus(), 50);
+    }
+
+    function closeAdminLogin() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      if (document.getElementById('adminPinInput').value === ADMIN_PIN) {
+        closeAdminLogin();
+        openGameEditor();
+        showToast('Admin portal unlocked');
+      } else {
+        document.getElementById('adminPinError').classList.remove('hidden');
+      }
+    }
+
+    function openGameEditor() {
+      renderAdminGameList();
+      document.getElementById('gameEditorModal').classList.remove('hidden');
+    }
+
+    function closeGameEditor() {
+      document.getElementById('gameEditorModal').classList.add('hidden');
+    }
+
+    function resetEditorForm() {
+      document.getElementById('editGameId').value = '';
+      document.getElementById('newGameTitle').value = '';
+      document.getElementById('newGameDesc').value = '';
+      document.getElementById('newGameHtml').value = '';
+      document.getElementById('editorFormTitle').textContent = 'Add New Game';
+    }
+
+    function saveCustomGame(e) {
+      e.preventDefault();
+      const id = document.getElementById('editGameId').value;
+      const title = document.getElementById('newGameTitle').value.trim();
+      const description = document.getElementById('newGameDesc').value.trim() || 'Custom uploaded retro game.';
+      const customHtml = document.getElementById('newGameHtml').value.trim();
+      if (!title) return;
+
+      if (id) {
+        const idx = games.findIndex(g => g.id === id);
+        if (idx !== -1) {
+          games[idx] = { ...games[idx], title, description, customHtml: customHtml || games[idx].customHtml };
+        }
+        showToast(`Updated "${title}"`);
+      } else {
+        games.unshift({
+          id: 'custom-' + Date.now(),
+          title,
+          description,
+          engine: customHtml ? 'custom' : 'strawberry',
+          customHtml,
+          controls: 'Arrow Keys / WASD / Mouse'
+        });
+        showToast(`Added "${title}"`);
+      }
+
+      saveGames();
+      renderGames();
+      renderAdminGameList();
+      resetEditorForm();
+    }
+
+    function editGame(id) {
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('editGameId').value = g.id;
+      document.getElementById('newGameTitle').value = g.title;
+      document.getElementById('newGameDesc').value = g.description || '';
+      document.getElementById('newGameHtml').value = g.customHtml || '';
+      document.getElementById('editorFormTitle').textContent = `Editing: ${g.title}`;
+    }
+
+    function deleteGame(id) {
+      games = games.filter(g => g.id !== id);
+      saveGames();
+      renderGames();
+      renderAdminGameList();
+      showToast('Game deleted');
+    }
+
+    function restoreDefaultGames() {
+      games = DEFAULT_GAMES.map(g => ({ ...g }));
+      saveGames();
+      renderGames();
+      renderAdminGameList();
+      showToast('Restored all 18 default games');
+    }
+
+    function renderAdminGameList() {
+      document.getElementById('adminGameCount').textContent = games.length;
+      const list = document.getElementById('adminGameList');
+      list.innerHTML = games.map(g => `
+        <div class="admin-row">
+          <div>
+            <div style="font-weight:700; color:#fff;">${escapeHtml(g.title)}</div>
+            <div style="font-size:11px; color:#737373;">${escapeHtml(g.description || '')}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-secondary" style="padding:5px 10px; font-size:11px;" onclick="editGame('${escapeHtml(g.id)}')">Edit</button>
+            <button class="btn-danger" style="padding:5px 10px; font-size:11px;" onclick="deleteGame('${escapeHtml(g.id)}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       MODAL & LIFECYCLE ENGINE
+       ========================================================================= */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+
+    let rafId = null;
+    let cleanups = [];
+    const keys = {};
+
+    function setHudScore(text) {
+      document.getElementById('modalGameScore').textContent = text;
+    }
+
+    function stopActiveGame() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      cleanups.forEach(fn => { try { fn(); } catch (_) {} });
+      cleanups = [];
+      for (const k in keys) delete keys[k];
+      document.getElementById('skribbleToolbar').classList.add('hidden');
+      document.getElementById('bitLifePanel').classList.add('hidden');
+      document.getElementById('chatPanel').classList.add('hidden');
+      const frame = document.getElementById('customGameFrame');
+      frame.classList.add('hidden');
+      frame.srcdoc = '';
+      canvas.classList.remove('hidden');
+    }
+
+    function launchGame(id) {
+      const game = games.find(g => g.id === id);
+      if (!game) return;
+      currentGame = game;
+      document.getElementById('modalGameTitle').textContent = game.title;
+      document.getElementById('modalGameControls').textContent = game.controls || 'Arrow Keys / WASD / Mouse';
+      setHudScore('SCORE: 0');
+      document.getElementById('gameModal').classList.remove('hidden');
+      startEngine(game);
+    }
+
+    function restartCurrentGame() {
+      if (currentGame) startEngine(currentGame);
+    }
+
+    function closeGameModal() {
+      stopActiveGame();
+      currentGame = null;
+      document.getElementById('gameModal').classList.add('hidden');
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('gameModal').classList.contains('hidden')) closeGameModal();
+        if (!document.getElementById('adminLoginModal').classList.contains('hidden')) closeAdminLogin();
+        if (!document.getElementById('gameEditorModal').classList.contains('hidden')) closeGameEditor();
+      }
+      if (!document.getElementById('gameModal').classList.contains('hidden')) {
+        if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+        }
+        keys[e.key.toLowerCase()] = true;
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (W / rect.width),
+        y: (e.clientY - rect.top) * (H / rect.height)
+      };
+    }
+
+    function drawBackdrop(accent = '#58a700') {
+      ctx.fillStyle = '#040604';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(88,167,0,0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, W - 2, H - 2);
+    }
+
+    /* =========================================================================
+       SKRIBBLE, BIT LIFE & CHATGPT HELPERS
+       ========================================================================= */
+    const SKRIBBLE_WORDS = ['APPLE','ROCKET','CASTLE','DRAGON','GUITAR','PIZZA','SHARK','ROBOT','BRIDGE','PLANET'];
+    let skribbleColor = '#6ac400';
+
+    function nextSkribblePrompt() {
+      const w = SKRIBBLE_WORDS[Math.floor(Math.random() * SKRIBBLE_WORDS.length)];
+      document.getElementById('skribblePrompt').textContent = w;
+    }
+
+    function setSkribbleColor(color, btn) {
+      skribbleColor = color;
+      document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function clearSkribbleCanvas() {
+      ctx.fillStyle = '#080a08';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    let bl = { age: 0, happy: 90, health: 100, smarts: 65, money: 0, log: [] };
+
+    function resetBitLife() {
+      bl = { age: 0, happy: 90, health: 100, smarts: 65, money: 0, log: ['Age 0: Your new life begins! Click "+ Age Up" or pick an activity.'] };
+      renderBitLife();
+    }
+
+    function renderBitLife() {
+      document.getElementById('blAgeText').textContent = `Age: ${bl.age}`;
+      document.getElementById('blHappyVal').textContent = `${bl.happy}%`;
+      document.getElementById('blHappyBar').style.width = `${bl.happy}%`;
+      document.getElementById('blHealthVal').textContent = `${bl.health}%`;
+      document.getElementById('blHealthBar').style.width = `${bl.health}%`;
+      document.getElementById('blSmartsVal').textContent = `${bl.smarts}%`;
+      document.getElementById('blSmartsBar').style.width = `${bl.smarts}%`;
+      document.getElementById('blMoneyVal').textContent = `$${bl.money}`;
+      document.getElementById('blMoneyBar').style.width = `${Math.min(100, bl.money / 25)}%`;
+      setHudScore(`AGE ${bl.age} • $${bl.money}`);
+      const el = document.getElementById('blLog');
+      el.innerHTML = bl.log.map(t => `<div class="log-item">${escapeHtml(t)}</div>`).join('');
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function bitLifeAgeUp() {
+      bl.age++;
+      const events = [
+        { t: 'Won the school arcade tournament (+$120, +10 Happy).', m: 120, h: 10 },
+        { t: 'Aced a math exam (+9 Smarts, +5 Happy).', s: 9, h: 5 },
+        { t: 'Caught a cold (-8 Health, -4 Happy).', hp: -8, h: -4 },
+        { t: 'Found cash in your jacket pocket (+$45, +6 Happy).', m: 45, h: 6 },
+        { t: 'Started jogging every morning (+8 Health, +4 Happy).', hp: 8, h: 4 }
+      ];
+      const ev = events[Math.floor(Math.random() * events.length)];
+      bl.happy = Math.max(0, Math.min(100, bl.happy + (ev.h || 0)));
+      bl.health = Math.max(0, Math.min(100, bl.health + (ev.hp || 0)));
+      bl.smarts = Math.max(0, Math.min(100, bl.smarts + (ev.s || 0)));
+      bl.money += (ev.m || 0);
+      bl.log.push(`Age ${bl.age}: ${ev.t}`);
+      renderBitLife();
+    }
+
+    function bitLifeAction(kind) {
+      if (kind === 'study') {
+        bl.smarts = Math.min(100, bl.smarts + 7);
+        bl.happy = Math.max(0, bl.happy - 2);
+        bl.log.push(`Age ${bl.age}: You studied hard (+7 Smarts).`);
+      } else if (kind === 'workout') {
+        bl.health = Math.min(100, bl.health + 8);
+        bl.happy = Math.min(100, bl.happy + 3);
+        bl.log.push(`Age ${bl.age}: You worked out (+8 Health, +3 Happy).`);
+      } else if (kind === 'work') {
+        const pay = 40 + Math.floor(bl.smarts * 0.9);
+        bl.money += pay;
+        bl.happy = Math.max(0, bl.happy - 3);
+        bl.log.push(`Age ${bl.age}: You worked a shift (+$${pay}).`);
+      } else if (kind === 'hobby') {
+        bl.happy = Math.min(100, bl.happy + 10);
+        bl.log.push(`Age ${bl.age}: You played retro games (+10 Happy).`);
+      }
+      renderBitLife();
+    }
+
+    let chatHistory = [];
+
+    function resetOfflineChat() {
+      chatHistory = [{ role: 'bot', text: 'Hey! I am your 100% offline ChatGPT helper. Ask me a math expression (like 14 * 12), "pythagorean", "quadratic", "joke", or game tips!' }];
+      renderOfflineChat();
+    }
+
+    function renderOfflineChat() {
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = chatHistory.map(m => `<div class="chat-msg ${m.role}">${escapeHtml(m.text)}</div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function offlineReply(msg) {
+      const q = msg.toLowerCase().trim();
+      if (/^[0-9+\-*/().\s]+$/.test(q)) {
+        try {
+          const val = Function('"use strict";return (' + q + ')')();
+          return `Answer: ${val}`;
+        } catch (_) {}
+      }
+      if (q.includes('pythag')) return 'Pythagorean Theorem: a² + b² = c²\nExample: a = 3, b = 4 → c = √(9 + 16) = 5.';
+      if (q.includes('quad')) return 'Quadratic Formula: x = (-b ± √(b² - 4ac)) / 2a.';
+      if (q.includes('joke')) return 'Why did the math book look sad? Because it had too many problems!';
+      if (q.includes('space')) return 'Space Waves tip: Use short, rhythmic taps to stay centered inside tight neon tunnels.';
+      if (q.includes('archer') || q.includes('ragdoll')) return 'Ragdoll Archer tip: Aim slightly above distant targets to account for gravity!';
+      if (q.includes('hi') || q.includes('hello')) return 'Hey! Ready to solve some math or play arcade games offline?';
+      return `I'm running offline right now, so I handle math expressions (e.g. "25 * 4"), study formulas ("pythagorean", "quadratic"), jokes, and arcade tips.`;
+    }
+
+    function sendOfflineChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      chatHistory.push({ role: 'user', text });
+      chatHistory.push({ role: 'bot', text: offlineReply(text) });
+      input.value = '';
+      renderOfflineChat();
+    }
+
+    /* =========================================================================
+       18 PLAYABLE OFFLINE GAME ENGINES
+       ========================================================================= */
+    function startEngine(game) {
+      stopActiveGame();
+
+      // Custom HTML Sandbox Game
+      if (game.customHtml) {
+        canvas.classList.add('hidden');
+        const frame = document.getElementById('customGameFrame');
+        frame.classList.remove('hidden');
+        frame.srcdoc = game.customHtml;
+        setHudScore('CUSTOM HTML');
+        return;
+      }
+
+      if (game.engine === 'bitlife') {
+        canvas.classList.add('hidden');
+        document.getElementById('bitLifePanel').classList.remove('hidden');
+        if (!bl.log.length) resetBitLife(); else renderBitLife();
+        return;
+      }
+
+      if (game.engine === 'chatgpt') {
+        canvas.classList.add('hidden');
+        document.getElementById('chatPanel').classList.remove('hidden');
+        if (!chatHistory.length) resetOfflineChat(); else renderOfflineChat();
+        setHudScore('OFFLINE AI');
+        return;
+      }
+
+      if (game.engine === 'skribble') {
+        document.getElementById('skribbleToolbar').classList.remove('hidden');
+        clearSkribbleCanvas();
+        nextSkribblePrompt();
+        setHudScore('DRAW PAD');
+        let drawing = false;
+        const down = e => {
+          drawing = true;
+          const p = getPointerPos(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        };
+        const move = e => {
+          if (!drawing) return;
+          const p = getPointerPos(e);
+          ctx.strokeStyle = skribbleColor;
+          ctx.lineWidth = Number(document.getElementById('skribbleSize').value);
+          ctx.lineCap = 'round';
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        };
+        const up = () => { drawing = false; };
+        canvas.addEventListener('pointerdown', down);
+        canvas.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+        cleanups.push(() => {
+          canvas.removeEventListener('pointerdown', down);
+          canvas.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+        });
+        return;
+      }
+
+      // 1. Strawberry — Fruit Catcher
+      if (game.engine === 'strawberry') {
+        let px = W / 2, score = 0, lives = 3, items = [], tick = 0;
+        const onMove = e => { px = getPointerPos(e).x; };
+        canvas.addEventListener('pointermove', onMove);
+        cleanups.push(() => canvas.removeEventListener('pointermove', onMove));
+
+        const loop = () => {
+          tick++;
+          drawBackdrop('#6ac400');
+          if (keys['arrowleft'] || keys['a']) px -= 9;
+          if (keys['arrowright'] || keys['d']) px += 9;
+          px = Math.max(40, Math.min(W - 40, px));
+
+          if (tick % 32 === 0) {
+            items.push({ x: 40 + Math.random() * (W - 80), y: -20, vy: 3.4 + Math.random() * 2.5, bad: Math.random() < 0.25 });
+          }
+
+          ctx.fillStyle = '#58a700';
+          ctx.fillRect(px - 42, H - 46, 84, 16);
+          ctx.fillStyle = '#a3e635';
+          ctx.fillRect(px - 36, H - 42, 72, 6);
+
+          items = items.filter(it => {
+            it.y += it.vy;
+            if (!it.bad) {
+              ctx.fillStyle = '#ef4444';
+              ctx.beginPath(); ctx.arc(it.x, it.y, 12, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#6ac400';
+              ctx.fillRect(it.x - 4, it.y - 16, 8, 5);
+            } else {
+              ctx.fillStyle = '#a855f7';
+              ctx.beginPath(); ctx.moveTo(it.x, it.y - 12); ctx.lineTo(it.x + 12, it.y + 10); ctx.lineTo(it.x - 12, it.y + 10); ctx.closePath(); ctx.fill();
+            }
+            if (it.y > H - 56 && it.y < H - 24 && Math.abs(it.x - px) < 48) {
+              if (it.bad) lives--; else score += 10;
+              setHudScore(`SCORE: ${score} • ♥ ${lives}`);
+              if (lives <= 0) { lives = 3; score = 0; }
+              return false;
+            }
+            return it.y < H + 30;
+          });
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 2. Xylora / Xylora 2.0 — Neon Runner
+      if (game.engine === 'xylora' || game.engine === 'xylora2') {
+        const speed = game.engine === 'xylora2' ? 8.2 : 6.0;
+        let py = H - 90, vy = 0, obs = [], tick = 0, score = 0;
+        const jump = () => { if (py >= H - 90) vy = -13.5; };
+        canvas.addEventListener('pointerdown', jump);
+        cleanups.push(() => canvas.removeEventListener('pointerdown', jump));
+
+        const loop = () => {
+          tick++;
+          drawBackdrop(game.engine === 'xylora2' ? '#a3e635' : '#58a700');
+          if (keys[' '] || keys['arrowup'] || keys['w']) jump();
+          vy += 0.65; py += vy;
+          if (py > H - 90) { py = H - 90; vy = 0; }
+
+          ctx.fillStyle = '#101810';
+          ctx.fillRect(0, H - 60, W, 60);
+          ctx.fillStyle = game.engine === 'xylora2' ? '#a3e635' : '#6ac400';
+          ctx.fillRect(140, py, 30, 30);
+
+          if (tick % (game.engine === 'xylora2' ? 58 : 78) === 0) {
+            obs.push({ x: W + 20, h: 30 + Math.random() * 44 });
+          }
+          obs = obs.filter(o => {
+            o.x -= speed;
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(o.x, H - 60 - o.h, 24, o.h);
+            if (o.x < 170 && o.x + 24 > 140 && py + 30 > H - 60 - o.h) {
+              score = 0; obs = [];
+            }
+            return o.x > -40;
+          });
+          if (tick % 6 === 0) { score++; setHudScore(`DIST: ${score}m`); }
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 3. Bull / Bull 2.0 — Bull Charge Dodger
+      if (game.engine === 'bull' || game.engine === 'bull2') {
+        const fast = game.engine === 'bull2';
+        let p = { x: W / 2, y: H / 2 }, bulls = [], coins = [], tick = 0, score = 0;
+        const loop = () => {
+          tick++;
+          drawBackdrop(fast ? '#a3e635' : '#58a700');
+          if (keys['arrowleft'] || keys['a']) p.x -= 6;
+          if (keys['arrowright'] || keys['d']) p.x += 6;
+          if (keys['arrowup'] || keys['w']) p.y -= 6;
+          if (keys['arrowdown'] || keys['s']) p.y += 6;
+          p.x = Math.max(24, Math.min(W - 24, p.x));
+          p.y = Math.max(24, Math.min(H - 24, p.y));
+
+          if (tick % (fast ? 38 : 55) === 0) {
+            const fromLeft = Math.random() < 0.5;
+            bulls.push({ x: fromLeft ? -30 : W + 30, y: 40 + Math.random() * (H - 80), vx: (fromLeft ? 1 : -1) * (fast ? 7.8 : 5.5) });
+          }
+          if (tick % 80 === 0) {
+            coins.push({ x: 50 + Math.random() * (W - 100), y: 50 + Math.random() * (H - 100) });
+          }
+
+          coins = coins.filter(c => {
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath(); ctx.arc(c.x, c.y, 10, 0, Math.PI * 2); ctx.fill();
+            if (Math.hypot(p.x - c.x, p.y - c.y) < 26) { score += 25; setHudScore(`SCORE: ${score}`); return false; }
+            return true;
+          });
+
+          ctx.fillStyle = '#6ac400';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.fill();
+
+          bulls = bulls.filter(b => {
+            b.x += b.vx;
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(b.x - 22, b.y - 12, 44, 24);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(b.vx > 0 ? b.x + 18 : b.x - 26, b.y - 15, 8, 6);
+            if (Math.abs(p.x - b.x) < 32 && Math.abs(p.y - b.y) < 24) {
+              score = 0; setHudScore('HIT! SCORE: 0'); bulls = [];
+            }
+            return b.x > -60 && b.x < W + 60;
+          });
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 4. Rook / Rook 2.0 — Tactical Chess-Rook Dash
+      if (game.engine === 'rook' || game.engine === 'rook2') {
+        const cols = 12, rows = 7, cw = W / cols, ch = H / rows;
+        let rx = 6, ry = 3, star = { x: 2, y: 1 }, hazard = { x: 9, y: 5 }, score = 0, tick = 0;
+        const onKey = e => {
+          const k = e.key.toLowerCase();
+          if (k === 'arrowleft' || k === 'a') rx = Math.max(0, rx - 1);
+          if (k === 'arrowright' || k === 'd') rx = Math.min(cols - 1, rx + 1);
+          if (k === 'arrowup' || k === 'w') ry = Math.max(0, ry - 1);
+          if (k === 'arrowdown' || k === 's') ry = Math.min(rows - 1, ry + 1);
+        };
+        window.addEventListener('keydown', onKey);
+        cleanups.push(() => window.removeEventListener('keydown', onKey));
+
+        const loop = () => {
+          tick++;
+          drawBackdrop(game.engine === 'rook2' ? '#a3e635' : '#58a700');
+          if (tick % (game.engine === 'rook2' ? 28 : 44) === 0) {
+            if (Math.abs(rx - hazard.x) > Math.abs(ry - hazard.y)) hazard.x += Math.sign(rx - hazard.x);
+            else hazard.y += Math.sign(ry - hazard.y);
+          }
+          if (rx === star.x && ry === star.y) {
+            score += 50;
+            setHudScore(`SCORE: ${score}`);
+            star = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
+          }
+          if (rx === hazard.x && ry === hazard.y) {
+            score = 0; setHudScore('CAUGHT! SCORE: 0');
+            rx = 6; ry = 3; hazard = { x: 0, y: 0 };
+          }
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath(); ctx.arc(star.x * cw + cw / 2, star.y * ch + ch / 2, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(hazard.x * cw + 14, hazard.y * ch + 10, cw - 28, ch - 20);
+          ctx.fillStyle = '#6ac400';
+          ctx.fillRect(rx * cw + 16, ry * ch + 12, cw - 32, ch - 24);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 28px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('♜', rx * cw + cw / 2, ry * ch + ch / 2 + 10);
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 5. Space Waves — Hold to fly UP, release to dive DOWN
+      if (game.engine === 'spacewaves') {
+        let py = H / 2, trail = [], walls = [], tick = 0, score = 0, hold = false;
+        const down = () => { hold = true; };
+        const up = () => { hold = false; };
+        canvas.addEventListener('pointerdown', down);
+        window.addEventListener('pointerup', up);
+        cleanups.push(() => {
+          canvas.removeEventListener('pointerdown', down);
+          window.removeEventListener('pointerup', up);
+        });
+
+        const loop = () => {
+          tick++;
+          drawBackdrop('#6ac400');
+          const pressing = hold || keys[' '] || keys['arrowup'] || keys['w'];
+          py += pressing ? -5.8 : 5.8;
+          trail.push({ x: 180, y: py });
+          if (trail.length > 40) trail.shift();
+          trail.forEach(pt => pt.x -= 5);
+
+          if (tick % 46 === 0) {
+            const gapY = 90 + Math.random() * (H - 220);
+            walls.push({ x: W + 20, gapY, gapH: 155 });
+          }
+
+          ctx.strokeStyle = '#6ac400';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          trail.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.moveTo(192, py); ctx.lineTo(168, py - 9); ctx.lineTo(168, py + 9); ctx.closePath(); ctx.fill();
+
+          walls = walls.filter(w => {
+            w.x -= 6;
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath(); ctx.moveTo(w.x, 0); ctx.lineTo(w.x + 36, 0); ctx.lineTo(w.x + 18, w.gapY - w.gapH / 2); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(w.x, H); ctx.lineTo(w.x + 36, H); ctx.lineTo(w.x + 18, w.gapY + w.gapH / 2); ctx.closePath(); ctx.fill();
+            if (w.x < 188 && w.x + 36 > 168 && (py < w.gapY - w.gapH / 2 || py > w.gapY + w.gapH / 2)) {
+              score = 0; walls = []; py = H / 2;
+            }
+            return w.x > -50;
+          });
+          if (py < 8 || py > H - 8) { score = 0; py = H / 2; walls = []; }
+          if (tick % 8 === 0) { score++; setHudScore(`WAVE: ${score}`); }
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 6. Ragdoll Archer
+      if (game.engine === 'ragdoll') {
+        let arrows = [], enemy = { x: W - 150, y: H - 140, hp: 100 }, score = 0, hp = 100;
+        let dragging = false, sx = 140, sy = H - 140, cx = 140, cy = H - 140;
+        const down = e => { dragging = true; const p = getPointerPos(e); sx = p.x; sy = p.y; cx = p.x; cy = p.y; };
+        const move = e => { if (dragging) { const p = getPointerPos(e); cx = p.x; cy = p.y; } };
+        const up = () => {
+          if (!dragging) return;
+          dragging = false;
+          const vx = (sx - cx) * 0.22;
+          const vy = (sy - cy) * 0.22;
+          arrows.push({ x: 140, y: H - 140, vx, vy });
+        };
+        canvas.addEventListener('pointerdown', down);
+        canvas.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+        cleanups.push(() => {
+          canvas.removeEventListener('pointerdown', down);
+          canvas.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+        });
+
+        const loop = () => {
+          drawBackdrop('#6ac400');
+          ctx.fillStyle = '#141c12'; ctx.fillRect(0, H - 70, W, 70);
+          // Player archer
+          ctx.fillStyle = '#60a5fa'; ctx.fillRect(126, H - 160, 28, 90);
+          ctx.beginPath(); ctx.arc(140, H - 175, 14, 0, Math.PI * 2); ctx.fill();
+          // Enemy archer
+          ctx.fillStyle = '#f87171'; ctx.fillRect(enemy.x - 14, enemy.y - 20, 28, 90);
+          ctx.beginPath(); ctx.arc(enemy.x, enemy.y - 35, 14, 0, Math.PI * 2); ctx.fill();
+
+          if (dragging) {
+            ctx.strokeStyle = '#6ac400'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+            ctx.beginPath(); ctx.moveTo(140, H - 140);
+            ctx.lineTo(140 + (sx - cx) * 0.9, H - 140 + (sy - cy) * 0.9);
+            ctx.stroke(); ctx.setLineDash([]);
+          }
+
+          arrows = arrows.filter(a => {
+            a.vy += 0.35; a.x += a.vx; a.y += a.vy;
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x - a.vx * 1.4, a.y - a.vy * 1.4); ctx.stroke();
+            if (Math.abs(a.x - enemy.x) < 28 && Math.abs(a.y - (enemy.y + 10)) < 55) {
+              score += 50; enemy.hp -= 50;
+              if (enemy.hp <= 0) { enemy.hp = 100; enemy.x = W - 120 - Math.random() * 200; enemy.y = H - 140 - Math.random() * 80; }
+              setHudScore(`SCORE: ${score} • HP: ${hp}`);
+              return false;
+            }
+            return a.x > 0 && a.x < W && a.y < H;
+          });
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 7. Krunker & Shell Shocker — 2D Arena Target Shooters
+      if (game.engine === 'krunker' || game.engine === 'shellshocker') {
+        const isEgg = game.engine === 'shellshocker';
+        let p = { x: W / 2, y: H / 2 }, aim = { x: W / 2, y: H / 2 }, targets = [], bullets = [], score = 0, tick = 0;
+        const move = e => { aim = getPointerPos(e); };
+        const down = () => {
+          const ang = Math.atan2(aim.y - p.y, aim.x - p.x);
+          bullets.push({ x: p.x, y: p.y, vx: Math.cos(ang) * 12, vy: Math.sin(ang) * 12 });
+        };
+        canvas.addEventListener('pointermove', move);
+        canvas.addEventListener('pointerdown', down);
+        cleanups.push(() => {
+          canvas.removeEventListener('pointermove', move);
+          canvas.removeEventListener('pointerdown', down);
+        });
+
+        const loop = () => {
+          tick++;
+          drawBackdrop(isEgg ? '#facc15' : '#6ac400');
+          if (keys['w'] || keys['arrowup']) p.y -= 4.5;
+          if (keys['s'] || keys['arrowdown']) p.y += 4.5;
+          if (keys['a'] || keys['arrowleft']) p.x -= 4.5;
+          if (keys['d'] || keys['arrowright']) p.x += 4.5;
+          p.x = Math.max(25, Math.min(W - 25, p.x));
+          p.y = Math.max(25, Math.min(H - 25, p.y));
+
+          if (tick % 48 === 0) {
+            targets.push({ x: 60 + Math.random() * (W - 120), y: 60 + Math.random() * (H - 120), vx: (Math.random() - 0.5) * 3, vy: (Math.random() - 0.5) * 3 });
+          }
+
+          bullets = bullets.filter(b => {
+            b.x += b.vx; b.y += b.vy;
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill();
+            let hit = false;
+            targets = targets.filter(t => {
+              if (!hit && Math.hypot(b.x - t.x, b.y - t.y) < 22) { hit = true; score += 25; setHudScore(`KILLS: ${score / 25} • SCORE: ${score}`); return false; }
+              return true;
+            });
+            return !hit && b.x > 0 && b.x < W && b.y > 0 && b.y < H;
+          });
+
+          targets.forEach(t => {
+            t.x += t.vx; t.y += t.vy;
+            if (t.x < 30 || t.x > W - 30) t.vx *= -1;
+            if (t.y < 30 || t.y > H - 30) t.vy *= -1;
+            ctx.fillStyle = isEgg ? '#f8fafc' : '#ef4444';
+            ctx.beginPath(); ctx.ellipse(t.x, t.y, isEgg ? 14 : 18, isEgg ? 19 : 18, 0, 0, Math.PI * 2); ctx.fill();
+          });
+
+          ctx.fillStyle = '#6ac400';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(aim.x, aim.y, 10, 0, Math.PI * 2); ctx.stroke();
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 8. Swingo — Grapple Swing
+      if (game.engine === 'swingo') {
+        let p = { x: 160, y: 240, vx: 4, vy: 0 }, anchor = { x: 360, y: 120 }, swinging = false, score = 0;
+        const down = () => { swinging = true; anchor = { x: p.x + 140, y: 90 }; };
+        const up = () => { swinging = false; };
+        canvas.addEventListener('pointerdown', down);
+        window.addEventListener('pointerup', up);
+        cleanups.push(() => {
+          canvas.removeEventListener('pointerdown', down);
+          window.removeEventListener('pointerup', up);
+        });
+
+        const loop = () => {
+          drawBackdrop('#6ac400');
+          if (swinging || keys[' ']) {
+            const dx = anchor.x - p.x, dy = anchor.y - p.y;
+            p.vx += dx * 0.0025; p.vy += dy * 0.0025;
+            ctx.strokeStyle = '#6ac400'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(anchor.x, anchor.y); ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(anchor.x, anchor.y, 7, 0, Math.PI * 2); ctx.fill();
+          }
+          p.vy += 0.35; p.x += p.vx; p.y += p.vy;
+          if (p.x > W - 120) { p.x = 120; score += 100; setHudScore(`SWING SCORE: ${score}`); }
+          if (p.y > H - 20) { p.y = 220; p.vy = -5; score = 0; setHudScore('SCORE: 0'); }
+          ctx.fillStyle = '#6ac400'; ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.fill();
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 9. PolyTrack — Top-Down Racing Track
+      if (game.engine === 'polytrack') {
+        let car = { x: W / 2, y: H - 110, angle: 0, speed: 0 }, start = Date.now(), lap = 0;
+        const loop = () => {
+          drawBackdrop('#6ac400');
+          ctx.strokeStyle = '#1d2d1b'; ctx.lineWidth = 96;
+          ctx.strokeRect(130, 90, W - 260, H - 180);
+          ctx.strokeStyle = '#58a700'; ctx.lineWidth = 3;
+          ctx.strokeRect(130, 90, W - 260, H - 180);
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(W / 2 - 4, H - 138, 8, 96);
+
+          if (keys['arrowup'] || keys['w']) car.speed = Math.min(7.5, car.speed + 0.16);
+          else car.speed *= 0.96;
+          if (keys['arrowleft'] || keys['a']) car.angle -= 0.06;
+          if (keys['arrowright'] || keys['d']) car.angle += 0.06;
+          car.x += Math.cos(car.angle) * car.speed;
+          car.y += Math.sin(car.angle) * car.speed;
+          car.x = Math.max(40, Math.min(W - 40, car.x));
+          car.y = Math.max(40, Math.min(H - 40, car.y));
+
+          ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.angle);
+          ctx.fillStyle = '#6ac400'; ctx.fillRect(-16, -9, 32, 18);
+          ctx.fillStyle = '#0f0f0f'; ctx.fillRect(2, -6, 10, 12);
+          ctx.restore();
+          const t = ((Date.now() - start) / 1000).toFixed(1);
+          setHudScore(`TIME: ${t}s • LAP ${lap}`);
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 10. Gladi Hoppers
+      if (game.engine === 'gladihoppers') {
+        const floor = H - 64;
+        let p = { x: 260, y: floor - 40, vx: 0, vy: 0, hp: 100, atk: 0 };
+        let e = { x: W - 260, y: floor - 40, vx: 0, vy: 0, hp: 100, cd: 0 };
+        let kos = 0;
+        const strike = () => {
+          p.atk = 14; p.vx += (e.x >= p.x ? 1 : -1) * 5;
+          if (Math.abs(p.x - e.x) < 92) {
+            e.hp -= 25; e.vx += (e.x >= p.x ? 1 : -1) * 9; e.vy = -6;
+            if (e.hp <= 0) { kos++; e.hp = 100; e.x = W - 220; setHudScore(`KOs: ${kos}`); }
+          }
+        };
+        canvas.addEventListener('pointerdown', strike);
+        cleanups.push(() => canvas.removeEventListener('pointerdown', strike));
+
+        const loop = () => {
+          drawBackdrop('#6ac400');
+          ctx.fillStyle = '#121810'; ctx.fillRect(0, floor, W, H - floor);
+          if (keys['a'] || keys['arrowleft']) { p.vx = -4.8; if (p.y >= floor - 40) p.vy = -8; }
+          if (keys['d'] || keys['arrowright']) { p.vx = 4.8; if (p.y >= floor - 40) p.vy = -8; }
+          if (keys[' '] || keys['w'] || keys['arrowup']) if (p.atk === 0) strike();
+          [p, e].forEach(f => {
+            f.vy += 0.48; f.x += f.vx; f.y += f.vy; f.vx *= 0.9;
+            if (f.y >= floor - 40) { f.y = floor - 40; f.vy = 0; }
+            f.x = Math.max(40, Math.min(W - 40, f.x));
+          });
+          if (p.atk > 0) p.atk--;
+          if (++e.cd > 55) { e.cd = 0; e.vx = (p.x > e.x ? 1 : -1) * 4.5; e.vy = -7; }
+
+          ctx.fillStyle = '#6ac400'; ctx.fillRect(p.x - 14, p.y - 10, 28, 50);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(e.x - 14, e.y - 10, 28, 50);
+          ctx.fillStyle = '#262626'; ctx.fillRect(e.x - 24, e.y - 30, 48, 6);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(e.x - 24, e.y - 30, 48 * (e.hp / 100), 6);
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+
+      // 11. Basket Random
+      if (game.engine === 'basketrandom') {
+        const floor = H - 60;
+        let ball = { x: W / 2, y: 120, vx: 3, vy: 0 }, p = { x: 240, y: floor - 46, vy: 0 }, ai = { x: W - 240, y: floor - 46, vy: 0 }, ps = 0, ais = 0;
+        const hop = () => {
+          if (p.y >= floor - 46) p.vy = -12;
+          ball.vx = 6.5; ball.vy = -10.5;
+        };
+        canvas.addEventListener('pointerdown', hop);
+        cleanups.push(() => canvas.removeEventListener('pointerdown', hop));
+
+        const loop = () => {
+          drawBackdrop('#6ac400');
+          ctx.fillStyle = '#121810'; ctx.fillRect(0, floor, W, H - floor);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(W - 60, 180, 16, 120);
+          ctx.fillStyle = '#f97316'; ctx.fillRect(W - 96, 220, 38, 8);
+          ctx.fillRect(58, 220, 38, 8);
+
+          if (keys[' '] || keys['arrowup'] || keys['w']) hop();
+          p.vy += 0.55; p.y += p.vy; if (p.y > floor - 46) { p.y = floor - 46; p.vy = 0; }
+          ai.vy += 0.55; ai.y += ai.vy; if (ai.y > floor - 46) { ai.y = floor - 46; if (Math.random() < 0.03) ai.vy = -11; }
+
+          ball.vy += 0.35; ball.x += ball.vx; ball.y += ball.vy;
+          if (ball.y > floor - 14) { ball.y = floor - 14; ball.vy *= -0.8; }
+          if (ball.x < 14 || ball.x > W - 14) ball.vx *= -0.85;
+          if (ball.x > W - 100 && ball.x < W - 54 && ball.y > 205 && ball.y < 238) { ps++; setHudScore(`YOU ${ps} - ${ais} AI`); ball.x = W / 2; ball.y = 120; }
+          if (ball.x > 54 && ball.x < 100 && ball.y > 205 && ball.y < 238) { ais++; setHudScore(`YOU ${ps} - ${ais} AI`); ball.x = W / 2; ball.y = 120; }
+
+          ctx.fillStyle = '#6ac400'; ctx.fillRect(p.x - 14, p.y, 28, 46);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(ai.x - 14, ai.y, 28, 46);
+          ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(ball.x, ball.y, 14, 0, Math.PI * 2); ctx.fill();
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    // Initial render
+    renderGames();
+  </script>
+</body>
+</html>
